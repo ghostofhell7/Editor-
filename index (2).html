@@ -1,0 +1,42 @@
+<!doctype html><html lang="id"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PIXORA AI STUDIO</title>
+<style>
+:root{--bg:#0d0b1a;--card:#1b1830;--tx:#f4f2ff}@media(prefers-color-scheme:light){:root{--bg:#f6f5ff;--card:#fff;--tx:#17132b}}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui;padding:env(safe-area-inset-top) 12px 90px}
+h1{font-size:22px;background:linear-gradient(90deg,#a855f7,#2563ff);-webkit-background-clip:text;color:transparent}
+button,select,textarea,input,.file{font:inherit;color:var(--tx);background:var(--card);border:1px solid #7c3aed55;border-radius:12px;padding:10px;margin:3px}
+.go{background:linear-gradient(90deg,#7c3aed,#2563ff);color:#fff}textarea{width:92%}canvas,img{max-width:100%;border-radius:12px}
+canvas{max-height:52vh;display:block;margin:8px auto;touch-action:none}label{display:flex;gap:8px;align-items:center}label input{flex:1}
+section{display:none}section.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}nav button{flex:1}
+</style><body><h1>PIXORA AI STUDIO</h1>
+
+<section id="edit" class="on"><label class="file go">Pilih foto<input type="file" id="open" accept="image/*" hidden></label>
+<canvas id="pc" width="600" height="400"></canvas>
+<button data-a="undo">Undo</button><button data-a="redo">Redo</button><button data-a="rot">Putar</button><button data-a="fx">Flip H</button><button data-a="fy">Flip V</button><button data-a="sq">Crop 1:1</button><button data-a="auto">Auto Enhance</button><button data-a="reset">Reset</button>
+<button data-p="hangat">Hangat</button><button data-p="dingin">Dingin</button><button data-p="bw">Hitam putih</button><button data-p="vivid">Vivid</button><button id="cmp">Tahan: lihat asli</button><div id="sl"></div><select id="pf"><option>png</option><option>jpeg</option><option>webp</option></select><button class="go" id="ps">Simpan / Bagikan</button></section>
+
+<section id="ai"><textarea id="pr" rows="3" placeholder="Deskripsikan gambar"></textarea><textarea id="neg" rows="2" placeholder="Negative prompt (yang dihindari)"></textarea>
+<select id="st"><option>Realistic</option><option>3D</option><option>Cartoon</option><option>Anime</option><option>Minimalist</option><option>Cinematic</option><option>Watercolor</option><option>Digital Art</option><option>Professional Photography</option></select>
+<select id="ra"><option>1:1</option><option>4:5</option><option>3:4</option><option>9:16</option><option>16:9</option></select>
+<select id="ql"><option value="768">Cepat</option><option value="1024" selected>Standar</option><option value="1536">Tinggi</option></select>
+<select id="n"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<p><a style="color:#22d3ee" href="https://enter.pollinations.ai" target="_blank">Belum punya API key? Ambil di sini</a>, lalu tempel di Pengaturan AI.</p><button class="go" id="gen">Buat gambar</button><p id="msg"></p><div id="out"></div>
+<details><summary>Pengaturan AI</summary><select id="pv"><option value="pollinations">Pollinations</option><option value="custom">API kompatibel OpenAI</option></select><input id="url" placeholder="Base URL, mis. https://…/v1"><input id="mdl" placeholder="Nama model"><input id="key" type="password" placeholder="API key"></details></section>
+
+<section id="design"><select id="sz"><option value="1080x1080">Instagram</option><option value="1080x1920">Story</option><option value="1080x1350">Poster</option><option value="1280x720">Thumbnail</option></select>
+<input type="color" id="bg1" value="#7c3aed"><input type="color" id="bg2" value="#2563ff">
+<canvas id="dc"></canvas>
+<button data-d="text">+ Teks</button><button data-d="rect">+ Kotak</button><button data-d="circle">+ Lingkaran</button><label class="file">+ Foto<input type="file" id="di" accept="image/*" hidden></label>
+<button data-d="undo">Undo</button><button data-d="dup">Duplikat</button><button data-d="up">Ke depan</button><button data-d="del">Hapus</button>
+<label>Ukuran<input type="range" id="es" min="30" max="1600"></label><label>Putar<input type="range" id="er" min="-180" max="180"></label>
+<input type="color" id="ec" value="#ffffff"><input id="et" placeholder="Isi teks terpilih">
+<button class="go" id="ds">Ekspor PNG</button></section>
+
+<section id="tools">
+<h3>Kompres dan ubah format</h3><select id="cf"><option>jpeg</option><option>webp</option><option>png</option></select><select id="cw"><option value="1080">1080 px</option><option value="2048" selected>2048 px</option><option value="4096">4096 px</option></select><label>Kualitas<input type="range" id="cq" min="10" max="100" value="80"></label><label class="file go">Pilih foto<input type="file" id="cin" accept="image/*" multiple hidden></label>
+<h3>Kolase foto</h3><label class="file go">Pilih 2–9 foto<input type="file" id="kin" accept="image/*" multiple hidden></label>
+<h3>Foto ke PDF</h3><label class="file go">Pilih foto<input type="file" id="din" accept="image/*" multiple hidden></label><p id="tm"></p></section>
+
+<nav><button data-t="tools">Alat</button><button data-t="edit">Editor</button><button data-t="ai">AI Generator</button><button data-t="design">Design</button></nav>
+<script src="app.js"></script></body></html>
